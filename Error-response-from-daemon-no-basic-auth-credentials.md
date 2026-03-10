@@ -1,7 +1,7 @@
 Exemplo:
-
+```
 Error response from daemon: Head "https://registry.lab.systemhaus.com.br/v2/rport-agent/manifests/3": no basic auth credentials
-
+````
 
 Para evitar o erro de autendicação do Docker ao rodar o `run.sh`, executar o mesmo comando `docker login` contido no `make-environment.sh`. Esse comando criará o arquivo /root/.docker/config.json com as credenciais necessárias.
 
