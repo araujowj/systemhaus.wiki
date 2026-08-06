@@ -84,6 +84,23 @@ reboot
 sudo sysctl kernel.shmmax
 ````
 
+### Auditoria de tuning (alternativa aos passos manuais acima)
+
+Os 4 passos manuais acima (swappiness, cache pressure, hugepages, shmmax) —
+mais THP, que não tem seção própria aqui — podem ser auditados de uma vez
+com o `antara-tuning-audit.sh` do submodule `infra/server-utils-scripts`
+(ver "Instalação no Servidor do Cliente" mais abaixo). Ele sempre distingue runtime de arquivo
+(o que realmente sobrevive a um reboot), então é mais confiável do que
+conferir só o `cat /proc/sys/...` manualmente.
+
+````
+# Auditoria - não altera nada
+sudo sh infra/server-utils-scripts/antara-tuning-audit.sh
+
+# Aplica somente as correções necessárias
+sudo sh infra/server-utils-scripts/antara-tuning-audit.sh --fix
+````
+
 ### Desabilitar Firewall
 
 ````
@@ -183,6 +200,7 @@ Siga as instruções em https://docs.docker.com/engine/install/ubuntu/
 
 ### Instalação no Servidor do Cliente
 
+- (Opcional, recomendado) Rodar `sudo sh infra/server-utils-scripts/antara-tuning-audit.sh --fix` para aplicar o tuning de kernel antes de subir os composes.
 - Executar **run.sh** do compose `infra`.
 - Executar **run.sh** do compose `common`.
 - Executar o script de inicialização do banco do UpdateToolClient em $PWD/common/postgres-utils-scripts/**run_start_updatetoolclient.sh**.
